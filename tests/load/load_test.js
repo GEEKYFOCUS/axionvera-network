@@ -2,6 +2,8 @@ import http from "k6/http";
 import { check, sleep } from "k6";
 import { crypto } from "k6/crypto";
 
+const require = createRequire(import.meta.url);
+
 export const options = {
   vus: 100, // Concurrent users
   duration: "1m",
@@ -39,13 +41,4 @@ export default function () {
   });
 
   sleep(1);
-}
-
-export function handleSummary(data) {
-  return {
-    stdout: textSummary(data, { indent: " ", enableColors: true }),
-    "summary.json": JSON.stringify(data),
-  };
-}
-
-import { textSummary } from "https://jslib.k6.io/k6-summary/0.0.2/index.js";
+};
